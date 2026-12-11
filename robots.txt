@@ -1,3 +1,11 @@
+# Search access for ChatGPT and Bing. Other crawlers keep their existing rules.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
 User-agent: *
 Allow: /
+
 Sitemap: https://colizeumbarcelona.com/sitemap.xml
