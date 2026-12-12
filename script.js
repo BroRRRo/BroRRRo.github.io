@@ -1165,10 +1165,10 @@ const staticTextTranslations = {
 };
 
 Object.assign(staticTextTranslations, {
-  "Usamos almacenamiento técnico y Google Ads para medir los clics en WhatsApp y teléfono. Las cookies de publicidad y analítica requieren tu consentimiento. Google puede recibir señales sin cookies antes de aceptar o al rechazar. Google Maps solo se carga si aceptas terceros.": {
-    ca: "Fem servir emmagatzematge tècnic i Google Ads per mesurar els clics a WhatsApp i telèfon. Les cookies de publicitat i analítica requereixen el teu consentiment. Google pot rebre senyals sense cookies abans d’acceptar o en rebutjar. Google Maps només es carrega si acceptes tercers.",
-    ru: "Мы используем техническое хранение и Google Ads для измерения кликов по WhatsApp и телефону. Рекламные и аналитические cookies требуют вашего согласия. До принятия или при отказе Google может получать сигналы без cookies. Google Maps загружается только при разрешении сторонних сервисов.",
-    zh: "我们使用技术存储和 Google Ads 衡量 WhatsApp 和电话链接点击。广告和分析 Cookie 需要你的同意。在同意前或拒绝后，Google 可能接收不使用 Cookie 的信号。Google Maps 仅在允许第三方服务后加载。",
+  "Usamos almacenamiento técnico y Google Ads para medir los clics en WhatsApp y teléfono. Con tu permiso, Google Analytics 4 mide visitas y acciones en el sitio. Las cookies de publicidad y analítica requieren tu consentimiento. Google puede recibir señales sin cookies antes de aceptar o al rechazar. Google Maps solo se carga si aceptas terceros.": {
+    ca: "Fem servir emmagatzematge tècnic i Google Ads per mesurar els clics a WhatsApp i telèfon. Amb el teu permís, Google Analytics 4 mesura les visites i les accions al web. Les cookies de publicitat i analítica requereixen el teu consentiment. Google pot rebre senyals sense cookies abans d’acceptar o en rebutjar. Google Maps només es carrega si acceptes tercers.",
+    ru: "Мы используем техническое хранение и Google Ads для измерения кликов по WhatsApp и телефону. С вашего согласия Google Analytics 4 измеряет посещения и действия на сайте. Рекламные и аналитические cookies требуют вашего согласия. До принятия или при отказе Google может получать сигналы без cookies. Google Maps загружается только при разрешении сторонних сервисов.",
+    zh: "我们使用技术存储和 Google Ads 衡量 WhatsApp 和电话链接点击。经你同意后，Google Analytics 4 会衡量网站访问和操作。广告和分析 Cookie 需要你的同意。在同意前或拒绝后，Google 可能接收不使用 Cookie 的信号。Google Maps 仅在允许第三方服务后加载。",
   },
   "Publicidad: Google Ads": {ca: "Publicitat: Google Ads", ru: "Реклама: Google Ads", zh: "广告：Google Ads"},
   "Permitir almacenamiento para medición analítica de Google.": {
@@ -1176,25 +1176,25 @@ Object.assign(staticTextTranslations, {
     ru: "Разрешить хранение данных для аналитических измерений Google.",
     zh: "允许 Google 分析测量所需的数据存储。",
   },
-  "Google Ads mide los clics en WhatsApp y teléfono. Usamos Consent Mode v2 avanzado: el tag se carga con publicidad y analítica denegadas. Antes de aceptar o al rechazar, Google puede recibir señales sin cookies; las cookies publicitarias requieren tu consentimiento. Google Maps permanece bloqueado hasta que aceptas terceros.": {
-    ca: "Google Ads mesura els clics a WhatsApp i telèfon. Fem servir Consent Mode v2 avançat: l’etiqueta es carrega amb publicitat i analítica denegades. Abans d’acceptar o en rebutjar, Google pot rebre senyals sense cookies; les cookies publicitàries requereixen el teu consentiment. Google Maps es manté bloquejat fins que acceptes tercers.",
-    ru: "Google Ads измеряет клики по WhatsApp и телефону. Мы используем расширенный Consent Mode v2: тег загружается с запретом рекламы и аналитики. До согласия или при отказе Google может получать сигналы без cookies; рекламные cookies требуют вашего согласия. Google Maps блокируется до разрешения сторонних сервисов.",
-    zh: "Google Ads 衡量 WhatsApp 和电话链接点击。我们使用高级 Consent Mode v2，标签加载时默认拒绝广告和分析权限。在同意前或拒绝后，Google 可能接收不使用 Cookie 的信号；广告 Cookie 需要你的同意。Google Maps 在允许第三方服务前保持阻止。",
+  "Google Analytics 4 mide las visitas y acciones en el sitio con tu consentimiento. Google Ads mide los clics en WhatsApp y teléfono. Usamos Consent Mode v2 avanzado: el tag se carga con publicidad y analítica denegadas. Antes de aceptar o al rechazar, Google puede recibir señales sin cookies; las cookies publicitarias requieren tu consentimiento. Google Maps permanece bloqueado hasta que aceptas terceros.": {
+    ca: "Google Analytics 4 mesura les visites i les accions al web amb el teu consentiment. Google Ads mesura els clics a WhatsApp i telèfon. Fem servir Consent Mode v2 avançat: l’etiqueta es carrega amb publicitat i analítica denegades. Abans d’acceptar o en rebutjar, Google pot rebre senyals sense cookies; les cookies publicitàries requereixen el teu consentiment. Google Maps es manté bloquejat fins que acceptes tercers.",
+    ru: "Google Analytics 4 измеряет посещения и действия на сайте с вашего согласия. Google Ads измеряет клики по WhatsApp и телефону. Мы используем расширенный Consent Mode v2: тег загружается с запретом рекламы и аналитики. До согласия или при отказе Google может получать сигналы без cookies; рекламные cookies требуют вашего согласия. Google Maps блокируется до разрешения сторонних сервисов.",
+    zh: "经你同意后，Google Analytics 4 会衡量网站访问和操作。Google Ads 衡量 WhatsApp 和电话链接点击。我们使用高级 Consent Mode v2，标签加载时默认拒绝广告和分析权限。在同意前或拒绝后，Google 可能接收不使用 Cookie 的信号；广告 Cookie 需要你的同意。Google Maps 在允许第三方服务前保持阻止。",
   },
   "técnicas necesarias, preferencias, analítica, publicidad y terceros/medios externos.": {
     ca: "tècniques necessàries, preferències, analítica, publicitat i tercers/mitjans externs.",
     ru: "необходимые технические, предпочтения, аналитика, реклама и сторонние сервисы/внешние медиа.",
     zh: "必要技术、偏好、分析、广告和第三方/外部媒体。",
   },
-  "Google Ireland Limited / Google LLC: Google Ads para medición publicitaria y Google Maps para mapas opcionales.": {
-    ca: "Google Ireland Limited / Google LLC: Google Ads per al mesurament publicitari i Google Maps per als mapes opcionals.",
-    ru: "Google Ireland Limited / Google LLC: Google Ads для рекламных измерений и Google Maps для необязательных карт.",
-    zh: "Google Ireland Limited / Google LLC：Google Ads 用于广告衡量，Google Maps 用于可选地图。",
+  "Google Ireland Limited / Google LLC: Google Analytics 4 para analítica web, Google Ads para medición publicitaria y Google Maps para mapas opcionales.": {
+    ca: "Google Ireland Limited / Google LLC: Google Analytics 4 per a l’analítica web, Google Ads per al mesurament publicitari i Google Maps per als mapes opcionals.",
+    ru: "Google Ireland Limited / Google LLC: Google Analytics 4 для веб-аналитики, Google Ads для рекламных измерений и Google Maps для карт.",
+    zh: "Google Ireland Limited / Google LLC：Google Analytics 4 用于网站分析，Google Ads 用于广告衡量，Google Maps 用于可选地图。",
   },
-  "Tu elección se guarda en colizeumCookieConsent durante un máximo de 180 días; siteLanguage recuerda el idioma. Google Ads puede usar cookies _gcl_* tras tu consentimiento, con una duración que depende de la cookie y de la configuración de Google. No enviamos el texto de tu solicitud, nombre, empresa ni teléfono como parámetros de conversión.": {
-    ca: "La teva elecció es desa a colizeumCookieConsent durant un màxim de 180 dies; siteLanguage recorda l’idioma. Google Ads pot utilitzar cookies _gcl_* després del teu consentiment, amb una durada que depèn de la cookie i de la configuració de Google. No enviem el text de la sol·licitud, el nom, l’empresa ni el telèfon com a paràmetres de conversió.",
-    ru: "Ваш выбор хранится в colizeumCookieConsent до 180 дней; siteLanguage запоминает язык. После согласия Google Ads может использовать cookies _gcl_*; срок зависит от cookie и настроек Google. Мы не отправляем текст заявки, имя, компанию или телефон в параметрах конверсии.",
-    zh: "你的选择保存在 colizeumCookieConsent 中，最长 180 天；siteLanguage 记住语言。获得同意后，Google Ads 可能使用 _gcl_* Cookie，其期限取决于具体 Cookie 和 Google 设置。我们不会将申请文本、姓名、公司或电话号码作为转化参数发送。",
+  "Tu elección se guarda en colizeumCookieConsent durante un máximo de 180 días; siteLanguage recuerda el idioma. Google Ads puede usar cookies _gcl_* tras tu consentimiento, con una duración que depende de la cookie y de la configuración de Google. Google Analytics 4 puede usar cookies _ga y _ga_* cuando aceptas la analítica. Los eventos de medición excluyen el texto de las solicitudes, los nombres, las empresas y los teléfonos.": {
+    ca: "La teva elecció es desa a colizeumCookieConsent durant un màxim de 180 dies; siteLanguage recorda l’idioma. Google Ads pot utilitzar cookies _gcl_* després del teu consentiment, amb una durada que depèn de la cookie i de la configuració de Google. Google Analytics 4 pot utilitzar les cookies _ga i _ga_* quan acceptes l’analítica. Els esdeveniments de mesurament exclouen el text de les sol·licituds, els noms, les empreses i els telèfons.",
+    ru: "Ваш выбор хранится в colizeumCookieConsent до 180 дней; siteLanguage запоминает язык. После согласия Google Ads может использовать cookies _gcl_*; срок зависит от cookie и настроек Google. После согласия на аналитику Google Analytics 4 может использовать cookies _ga и _ga_*. События аналитики исключают текст заявки, имя, компанию и телефон.",
+    zh: "你的选择保存在 colizeumCookieConsent 中，最长 180 天；siteLanguage 记住语言。获得同意后，Google Ads 可能使用 _gcl_* Cookie，其期限取决于具体 Cookie 和 Google 设置。同意分析后，Google Analytics 4 可能使用 _ga 和 _ga_* Cookie。衡量事件不包含申请文本、姓名、公司或电话号码。",
   },
   "Puedes cambiar o retirar tu consentimiento desde «Configurar cookies» en cualquier momento. Al retirarlo actualizamos el consentimiento de Google; las cookies ya existentes pueden eliminarse también desde los ajustes de tu navegador.": {
     ca: "Pots canviar o retirar el consentiment a «Configurar cookies» en qualsevol moment. En retirar-lo actualitzem el consentiment de Google; les cookies ja existents també es poden eliminar des de la configuració del navegador.",
@@ -1202,10 +1202,10 @@ Object.assign(staticTextTranslations, {
     zh: "你可以随时通过“设置 Cookie”修改或撤回同意。撤回时我们会更新 Google 的同意状态；现有 Cookie 也可在浏览器设置中删除。",
   },
   "Información de privacidad de Google": {ca: "Informació de privacitat de Google", ru: "Информация Google о конфиденциальности", zh: "Google 隐私信息"},
-  "También medimos clics en WhatsApp y teléfono con Google Ads para evaluar la publicidad. Google recibe información técnica de navegación y del dispositivo según el estado de consentimiento. Consulta la Política de Cookies y la información de privacidad de Google para conocer el tratamiento y las posibles transferencias internacionales.": {
-    ca: "També mesurem els clics a WhatsApp i telèfon amb Google Ads per avaluar la publicitat. Google rep informació tècnica de navegació i del dispositiu segons l’estat del consentiment. Consulta la Política de Cookies i la informació de privacitat de Google per conèixer el tractament i les possibles transferències internacionals.",
-    ru: "Мы также измеряем клики по WhatsApp и телефону через Google Ads для оценки рекламы. Google получает техническую информацию о просмотре сайта и устройстве в зависимости от статуса согласия. Обработка и возможная международная передача данных описаны в Политике cookies и информации Google о конфиденциальности.",
-    zh: "我们还使用 Google Ads 衡量 WhatsApp 和电话点击，以评估广告效果。Google 根据同意状态接收浏览和设备技术信息。有关处理方式和可能的国际数据传输，请参阅 Cookie 政策和 Google 隐私信息。",
+  "Con tu consentimiento, medimos las visitas y acciones en el sitio con Google Analytics 4. También medimos clics en WhatsApp y teléfono con Google Ads para evaluar la publicidad. Google recibe información técnica de navegación y del dispositivo según el estado de consentimiento. Consulta la Política de Cookies y la información de privacidad de Google para conocer el tratamiento y las posibles transferencias internacionales.": {
+    ca: "Amb el teu consentiment, mesurem les visites i les accions al web amb Google Analytics 4. També mesurem els clics a WhatsApp i telèfon amb Google Ads per avaluar la publicitat. Google rep informació tècnica de navegació i del dispositiu segons l’estat del consentiment. Consulta la Política de Cookies i la informació de privacitat de Google per conèixer el tractament i les possibles transferències internacionals.",
+    ru: "С вашего согласия мы измеряем посещения и действия на сайте с помощью Google Analytics 4. Мы также измеряем клики по WhatsApp и телефону через Google Ads для оценки рекламы. Google получает техническую информацию о просмотре сайта и устройстве в зависимости от статуса согласия. Обработка и возможная международная передача данных описаны в Политике cookies и информации Google о конфиденциальности.",
+    zh: "经你同意后，我们使用 Google Analytics 4 衡量网站访问和操作。我们还使用 Google Ads 衡量 WhatsApp 和电话点击，以评估广告效果。Google 根据同意状态接收浏览和设备技术信息。有关处理方式和可能的国际数据传输，请参阅 Cookie 政策和 Google 隐私信息。",
   },
 });
 
@@ -1538,6 +1538,9 @@ const openWhatsAppConsent = (link) => {
   proceed.href = link.href;
   proceed.dataset.adsPlacement = link.dataset.adsPlacement ||
     (link.closest('.birthday-hero') ? 'hero' : link.closest('#reserva') ? 'reserva' : 'footer');
+  if (link.matches("[data-birthday-request], [data-corporate-send]")) {
+    proceed.dataset.analyticsPlacement = "form";
+  }
   proceed.textContent = copy.continue;
   proceed.setAttribute("aria-disabled", "true");
   const cancel = document.createElement("button");

@@ -34,17 +34,20 @@
     }
   };
 
+  let analyticsGranted = false;
   const updateConsent = (choice = {}) => {
+    analyticsGranted = choice.analytics === true;
     const advertising = choice.marketing === true ? 'granted' : 'denied';
     window.gtag('consent', 'update', {
       ad_storage: advertising,
       ad_user_data: advertising,
       ad_personalization: advertising,
-      analytics_storage: choice.analytics === true ? 'granted' : 'denied',
+      analytics_storage: analyticsGranted ? 'granted' : 'denied',
     });
+    window.colizeumGoogleAds.onAnalyticsConsent?.(analyticsGranted);
   };
 
-  window.colizeumGoogleAds = {version, readConsent, updateConsent};
+  window.colizeumGoogleAds = {version, readConsent, updateConsent, hasAnalyticsConsent: () => analyticsGranted};
   const saved = readConsent();
   if (saved) updateConsent(saved);
   window.gtag('js', new Date());

@@ -14,12 +14,13 @@ dialog.setAttribute('aria-label',copy().expand);
 dialog.innerHTML = `<div class="club-lightbox-toolbar"><p data-lightbox-caption aria-live="polite"></p><button type="button" class="club-icon-button" data-lightbox-close data-media-control="close"><img class="club-icon" src="/assets/icons/close.svg" alt="" width="20" height="20"></button></div><div class="club-lightbox-stage"><button type="button" class="club-icon-button" data-lightbox-prev data-media-control="previous"><img class="club-icon" src="/assets/icons/chevron-left.svg" alt="" width="20" height="20"></button><img data-lightbox-image alt=""><button type="button" class="club-icon-button" data-lightbox-next data-media-control="next"><img class="club-icon" src="/assets/icons/chevron-right.svg" alt="" width="20" height="20"></button></div>`;
 document.body.append(dialog);
 
-const updateLightbox = id => {
+const updateLightbox = (id, userSelected = false) => {
   activePhoto=id;
   const image=dialog.querySelector('[data-lightbox-image]');
   image.src=fullSource(id);
   image.alt=caption(id);
   dialog.querySelector('[data-lightbox-caption]').textContent=caption(id);
+  if (userSelected) window.colizeumAnalytics?.track("gallery_photo_select", {photo_id: id});
 };
 const move = (id, offset) => photoOrder[(photoOrder.indexOf(id)+offset+photoOrder.length)%photoOrder.length];
 
@@ -49,14 +50,15 @@ document.addEventListener('click',event=>{
   returnFocus=opener;
   updateLightbox(opener.dataset.photoOpen);
   dialog.showModal();
+  window.colizeumAnalytics?.track("gallery_photo_open", {photo_id: activePhoto});
 });
 dialog.querySelector('[data-lightbox-close]').addEventListener('click',()=>dialog.close());
-dialog.querySelector('[data-lightbox-prev]').addEventListener('click',()=>updateLightbox(move(activePhoto,-1)));
-dialog.querySelector('[data-lightbox-next]').addEventListener('click',()=>updateLightbox(move(activePhoto,1)));
+dialog.querySelector('[data-lightbox-prev]').addEventListener('click',()=>updateLightbox(move(activePhoto,-1), true));
+dialog.querySelector('[data-lightbox-next]').addEventListener('click',()=>updateLightbox(move(activePhoto,1), true));
 dialog.addEventListener('click',event=>{if(event.target===dialog) dialog.close();});
 dialog.addEventListener('close',()=>{dialog.querySelector('[data-lightbox-image]').removeAttribute('src');returnFocus?.focus({preventScroll:true});});
 dialog.addEventListener('keydown',event=>{
-  if(event.key==='ArrowLeft'||event.key==='ArrowRight') {event.preventDefault();updateLightbox(move(activePhoto,event.key==='ArrowLeft'?-1:1));}
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight') {event.preventDefault();updateLightbox(move(activePhoto,event.key==='ArrowLeft'?-1:1), true);}
 });
 
 galleries.forEach(gallery=>{
@@ -79,6 +81,7 @@ galleries.forEach(gallery=>{
     const left=thumbnail.offsetLeft-rail.offsetLeft;
     if(left<rail.scrollLeft) rail.scrollLeft=left;
     else if(left+thumbnail.offsetWidth>rail.scrollLeft+rail.clientWidth) rail.scrollLeft=left+thumbnail.offsetWidth-rail.clientWidth;
+    window.colizeumAnalytics?.track("gallery_photo_select", {photo_id: id});
   };
   const step=offset=>setPhoto(move(gallery.dataset.activePhoto||photoOrder[0],offset));
   gallery.querySelector('[data-gallery-prev]').addEventListener('click',()=>step(-1));
