@@ -26,6 +26,7 @@
         preferences: saved.preferences === true,
         analytics: saved.analytics === true,
         marketing: saved.marketing === true,
+        personalization: saved.personalization === true,
         thirdParty: saved.thirdParty === true,
         decidedAt: saved.decidedAt,
       };
@@ -35,19 +36,27 @@
   };
 
   let analyticsGranted = false;
+  let personalizationGranted = false;
   const updateConsent = (choice = {}) => {
     analyticsGranted = choice.analytics === true;
     const advertising = choice.marketing === true ? 'granted' : 'denied';
+    personalizationGranted = analyticsGranted && choice.marketing === true && choice.personalization === true;
     window.gtag('consent', 'update', {
       ad_storage: advertising,
       ad_user_data: advertising,
-      ad_personalization: advertising,
+      ad_personalization: personalizationGranted ? 'granted' : 'denied',
       analytics_storage: analyticsGranted ? 'granted' : 'denied',
     });
-    window.colizeumGoogleAds.onAnalyticsConsent?.(analyticsGranted);
+    window.colizeumGoogleAds.onAnalyticsConsent?.(analyticsGranted, personalizationGranted);
   };
 
-  window.colizeumGoogleAds = {version, readConsent, updateConsent, hasAnalyticsConsent: () => analyticsGranted};
+  window.colizeumGoogleAds = {
+    version,
+    readConsent,
+    updateConsent,
+    hasAnalyticsConsent: () => analyticsGranted,
+    hasPersonalizationConsent: () => personalizationGranted,
+  };
   const saved = readConsent();
   if (saved) updateConsent(saved);
   window.gtag('js', new Date());

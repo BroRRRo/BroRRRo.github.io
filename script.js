@@ -611,6 +611,24 @@ const translations = {
 };
 
 const staticTextTranslations = {
+  "Publicidad personalizada (requiere Analítica y Publicidad)": {
+    ca: "Publicitat personalitzada (cal activar Analítica i Publicitat)",
+    ru: "Персонализированная реклама (нужны «Аналитика» и «Реклама»)",
+    zh: "个性化广告（需同时允许分析和广告）",
+    en: "Personalised advertising (requires Analytics and Advertising)",
+  },
+  "La publicidad personalizada es opcional y se activa por separado en Configurar.": {
+    ca: "La publicitat personalitzada és opcional i s’activa per separat a Configura.",
+    ru: "Персонализированную рекламу можно отдельно включить в настройках cookies.",
+    zh: "个性化广告为可选项，可在设置中单独启用。",
+    en: "Personalised advertising is optional. Turn it on separately in Settings.",
+  },
+  "Si activas Publicidad personalizada junto con Analítica y Publicidad, Google puede asociar las visitas al sitio con datos de cuentas de Google de usuarios con sesión iniciada que hayan dado su consentimiento. Usamos esta función para crear audiencias en Google Ads y mostrar anuncios a quienes ya visitaron el sitio. Puedes retirar tu permiso desde Configurar cookies.": {
+    ca: "Si actives Publicitat personalitzada juntament amb Analítica i Publicitat, Google pot associar les visites al web amb dades de comptes de Google amb sessió iniciada i consentiment. Fem servir aquesta funció per crear audiències a Google Ads i mostrar anuncis a les persones que ja han visitat el web. Pots retirar el permís des de Configura les galetes.",
+    ru: "Если вы разрешите персонализированную рекламу, аналитику и рекламу, Google может связать посещения сайта с данными вошедших в аккаунт Google пользователей, давших согласие. Мы используем это для создания аудиторий в Google Ads и показа рекламы тем, кто уже посетил сайт. Согласие можно отозвать в настройках cookies.",
+    zh: "如果你同时允许个性化广告、分析和广告，Google 可能会将网站访问与已登录并同意该用途的 Google 账号数据关联。我们使用此功能在 Google Ads 中创建受众，并向曾访问过本网站的用户展示广告。你可在 Cookie 设置中撤回许可。",
+    en: "If you enable Personalised advertising along with Analytics and Advertising, Google may associate website visits with Google Account data for signed-in users who have consented. We use this feature to build audiences in Google Ads and show ads to previous visitors. You can withdraw permission in Cookie settings.",
+  },
   "Gaming Center en Barcelona": {
     en: "Gaming Centre in Barcelona",
     ca: "Centre gaming a Barcelona",
@@ -1638,6 +1656,7 @@ const defaultCookieConsent = {
   preferences: false,
   analytics: false,
   marketing: false,
+  personalization: false,
   thirdParty: false,
   decidedAt: "",
 };
@@ -1686,6 +1705,9 @@ const applyCookieConsent = (preferences) => {
     cookiePanel.elements.preferences.checked = Boolean(preferences.preferences);
     cookiePanel.elements.analytics.checked = Boolean(preferences.analytics);
     cookiePanel.elements.marketing.checked = Boolean(preferences.marketing);
+    if (cookiePanel.elements.personalization) {
+      cookiePanel.elements.personalization.checked = Boolean(preferences.personalization);
+    }
     cookiePanel.elements.thirdParty.checked = Boolean(preferences.thirdParty);
   }
 
@@ -1712,6 +1734,10 @@ document.querySelectorAll("[data-cookie-open]").forEach((button) => {
     openCookieBanner();
     if (cookiePanel) {
       cookiePanel.hidden = false;
+    }
+    if (cookieOptions) {
+      cookieOptions.hidden = false;
+      document.querySelector("[data-cookie-save]")?.removeAttribute("hidden");
     }
   });
 });
@@ -1753,6 +1779,10 @@ document.querySelector("[data-cookie-save]")?.addEventListener("click", () => {
     preferences: Boolean(cookiePanel?.elements.preferences.checked),
     analytics: Boolean(cookiePanel?.elements.analytics.checked || document.querySelector('[data-cookie-category="analytics"]')?.checked),
     marketing: Boolean(cookiePanel?.elements.marketing.checked || document.querySelector('[data-cookie-category="marketing"]')?.checked),
+    personalization: Boolean(
+      cookiePanel?.elements.personalization?.checked ||
+      document.querySelector('[data-cookie-category="personalization"]')?.checked
+    ),
     thirdParty: Boolean(cookiePanel?.elements.thirdParty.checked || document.querySelector('[data-cookie-category="thirdParty"]')?.checked),
   });
 
@@ -1800,9 +1830,8 @@ const openWhatsAppConsent = (link) => {
   proceed.href = link.href;
   proceed.dataset.adsPlacement = link.dataset.adsPlacement ||
     (link.closest('.birthday-hero') ? 'hero' : link.closest('#reserva') ? 'reserva' : 'footer');
-  if (link.matches("[data-birthday-request], [data-corporate-send]")) {
-    proceed.dataset.analyticsPlacement = "form";
-  }
+  const placement = window.colizeumAnalytics?.contactPlacement(link);
+  if (placement) proceed.dataset.analyticsPlacement = placement;
   proceed.textContent = copy.continue;
   proceed.setAttribute("aria-disabled", "true");
   const cancel = document.createElement("button");

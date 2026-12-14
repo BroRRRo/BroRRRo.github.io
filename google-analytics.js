@@ -15,7 +15,9 @@
   const pageCanBeMeasured = hasPublicQuery(new URL(location.href)) &&
     (!document.referrer || hasPublicQuery(new URL(document.referrer)));
   const languages = new Set(['es', 'ca', 'ru', 'zh', 'en']);
-  let configured = false;
+  let configuredPersonalization;
+  let personalizationGranted = false;
+  let pageViewSent = false;
 
   function pageContext() {
     const current = new URL(location.href);
@@ -39,27 +41,64 @@
   function track(name, parameters = {}) {
     if (window[disableKey]) return false;
     const context = pageContext();
-    if (!configured) {
-      configured = true;
+    if (configuredPersonalization !== personalizationGranted) {
+      configuredPersonalization = personalizationGranted;
       window.gtag('config', measurementId, {
         page_location: context.page_location,
         page_referrer: safeReferrer(),
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
+        send_page_view: false,
+        allow_google_signals: personalizationGranted,
+        allow_ad_personalization_signals: personalizationGranted,
       });
+    }
+    if (!pageViewSent) {
+      pageViewSent = true;
+      window.gtag('event', 'page_view', {...context, page_referrer: safeReferrer(), send_to: measurementId});
     }
     if (name) window.gtag('event', name, {...context, ...parameters, send_to: measurementId});
     return true;
   }
 
+  const sectionViews = new Map([
+    ['#precios h2', 'prices_view'],
+    ['#paquetes h2', 'birthday_packages_view'],
+    ['#formatos h2', 'corporate_formats_view'],
+    ['#reserva h2', 'booking_section_view'],
+    ['#propuesta h2', 'booking_section_view'],
+  ]);
+  const measuredSections = new Set();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio < 0.5 || measuredSections.has(entry.target)) continue;
+      const event = sectionViews.get(entry.target.dataset.analyticsView);
+      if (event && track(event)) {
+        measuredSections.add(entry.target);
+        observer.unobserve(entry.target);
+      }
+    }
+  }, {threshold: 0.5});
+
+  function startMeasurement() {
+    if (!track()) return;
+    for (const selector of sectionViews.keys()) {
+      const heading = document.querySelector(selector);
+      if (!heading || measuredSections.has(heading)) continue;
+      heading.dataset.analyticsView = selector;
+      observer.observe(heading);
+    }
+  }
+
   window[disableKey] = true;
-  window.colizeumAnalytics = {track};
-  window.colizeumGoogleAds.onAnalyticsConsent = granted => {
+  window.colizeumAnalytics = {track, contactPlacement};
+  const consent = window.colizeumGoogleAds;
+  consent.onAnalyticsConsent = (granted, personalized) => {
     window[disableKey] = !granted || !pageCanBeMeasured;
-    if (!window[disableKey] && document.readyState !== 'loading') track();
+    personalizationGranted = personalized === true;
+    if (window[disableKey]) observer.disconnect();
+    else if (document.readyState !== 'loading') startMeasurement();
   };
-  window.colizeumGoogleAds.onAnalyticsConsent(window.colizeumGoogleAds.hasAnalyticsConsent());
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => track(), {once: true});
+  consent.onAnalyticsConsent(consent.hasAnalyticsConsent(), consent.hasPersonalizationConsent?.());
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startMeasurement, {once: true});
 
   const bookingForms = '[data-birthday-form], [data-corporate-form]';
   const bookingLinks = '[data-birthday-request], [data-corporate-send]';
@@ -90,6 +129,17 @@
     '#galeria': 'gallery_section_click',
   };
 
+  function contactPlacement(link) {
+    const recorded = link.dataset.analyticsPlacement;
+    if (['form', 'hero', 'reserva', 'footer', 'header', 'contact', 'body'].includes(recorded)) return recorded;
+    if (link.matches(bookingLinks)) return 'form';
+    if (['hero', 'reserva', 'footer'].includes(link.dataset.adsPlacement)) return link.dataset.adsPlacement;
+    if (link.closest('footer')) return 'footer';
+    if (link.closest('header')) return 'header';
+    if (link.closest('.contact-cards, .contact-links, .contact-list, #contacto, #ruta')) return 'contact';
+    return 'body';
+  }
+
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || !(event.target instanceof Element)) return;
     for (const [selector, name, key, attribute, allowed] of controlledClicks) {
@@ -105,21 +155,20 @@
     const url = new URL(link.href, location.href);
     if (url.protocol === 'whatsapp:' ||
       (url.protocol === 'https:' && ['wa.me', 'api.whatsapp.com'].includes(url.hostname))) {
-      const fromForm = link.matches(bookingLinks) || link.dataset.analyticsPlacement === 'form';
-      const placement = fromForm ? 'form' :
-        (['hero', 'reserva', 'footer'].includes(link.dataset.adsPlacement) ? link.dataset.adsPlacement :
-          (link.closest('footer') ? 'footer' : link.closest('header') ? 'header' :
-            link.closest('.contact-cards, .contact-links, .contact-list, #contacto') ? 'contact' : 'body'));
+      const placement = contactPlacement(link);
       track('whatsapp_click', {placement});
-      if (fromForm) track('booking_whatsapp_click');
+      track('contact_intent', {placement, contact_method: 'whatsapp'});
+      if (placement === 'form') track('booking_whatsapp_click', {placement});
     } else if (url.protocol === 'tel:') {
-      track('phone_click');
+      const placement = contactPlacement(link);
+      track('phone_click', {placement});
+      track('contact_intent', {placement, contact_method: 'phone'});
     } else if (url.protocol === 'mailto:') {
       track('email_click');
     } else if (url.protocol === 'https:' &&
       (url.hostname === 'maps.app.goo.gl' || url.hostname === 'maps.google.com' ||
         (url.hostname === 'www.google.com' && /^\/maps(?:\/|$)/.test(url.pathname)))) {
-      track('directions_click');
+      track('directions_click', {placement: contactPlacement(link)});
     } else if (url.protocol === 'https:' && ['apps.apple.com', 'play.google.com'].includes(url.hostname)) {
       track('app_store_click', {store: url.hostname === 'apps.apple.com' ? 'ios' : 'android'});
     } else if (url.origin === location.origin && Object.hasOwn(sectionEvents, url.hash)) {
