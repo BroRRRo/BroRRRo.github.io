@@ -17,7 +17,7 @@
     }
   };
   const isBirthdayPage = () => document.body?.dataset?.page === 'birthday' ||
-    /^\/(?:(?:ca|ru|zh)\/)?cumpleanos-gaming-barcelona(?:\/|$)/.test(location.pathname);
+    /^\/(?:(?:ca|ru|zh|en)\/)?cumpleanos-gaming-barcelona(?:\/|$)/.test(location.pathname);
   const track = (link, type) => {
     let key = type;
     if (isBirthdayPage()) {

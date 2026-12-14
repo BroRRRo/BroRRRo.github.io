@@ -1,5 +1,5 @@
 (() => {
-  if (window.colizeumAnalytics) return;
+  if (window.colizeumAnalytics || window.colizeumLanguageRedirecting) return;
 
   const measurementId = 'G-L344GSYSEL';
   const disableKey = 'ga-disable-' + measurementId;
