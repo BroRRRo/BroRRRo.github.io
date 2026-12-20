@@ -1529,10 +1529,9 @@ const supportedLanguage = (value) => {
 };
 
 const initialLanguage = () => {
-  const pathLocale = Object.keys(landingPaths || {}).find(
-    (language) => landingPaths[language] === location.pathname
-  );
-  if (pathLocale && pathLocale !== "es") return pathLocale;
+  // Each localized landing page has its own canonical URL and static language.
+  // Browser or saved preferences apply only to shared pages, never to these URLs.
+  if (landingPaths) return supportedLanguage(document.body.dataset.locale) || "es";
 
   const requested = supportedLanguage(new URLSearchParams(location.search).get("lang"));
   if (requested) return requested;
@@ -1549,14 +1548,15 @@ const initialLanguage = () => {
 
 const updateLanguageLinks = (language) => {
   document.querySelectorAll("a[href]:not([data-lang])").forEach((link) => {
+    if (link.getAttribute("href").startsWith("#")) return;
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin) return;
     if (Object.values(birthdayLanguagePaths).includes(url.pathname)) {
       url.pathname = birthdayLanguagePaths[language];
-      if (language === "es") url.searchParams.set("lang", "es");
+      url.searchParams.delete("lang");
     } else if (Object.values(corporateLanguagePaths).includes(url.pathname)) {
       url.pathname = corporateLanguagePaths[language];
-      if (language === "es") url.searchParams.set("lang", "es");
+      url.searchParams.delete("lang");
     } else if (["/", "/contacto/", "/sobre-colizeum/"].includes(url.pathname) &&
       link.getAttribute("href").startsWith("/")) {
       url.searchParams.set("lang", language);
@@ -1640,7 +1640,6 @@ languageButtons.forEach((button) => {
       event.preventDefault();
       url.pathname = landingPaths[language];
       url.searchParams.delete("lang");
-      if (language === "es") url.searchParams.set("lang", "es");
       if (url.href !== location.href) location.assign(url);
       return;
     }
@@ -1869,15 +1868,7 @@ termsRequiredLinks.forEach((link) => {
   });
 });
 
-const language = initialLanguage();
-if (landingPaths && language !== document.body.dataset.locale) {
-  const destination = new URL(location.href);
-  destination.pathname = landingPaths[language];
-  window.colizeumLanguageRedirecting = true;
-  location.replace(destination);
-} else {
-  applyLanguage(language);
-}
+applyLanguage(initialLanguage());
 const storedCookieConsent = readCookieConsent();
 applyCookieConsent(storedCookieConsent);
 if (!storedCookieConsent.decidedAt) {
