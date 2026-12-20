@@ -174,7 +174,7 @@
 
 .birthday-package-features li { margin-bottom: 12px; padding-left: 4px; }
 .birthday-package-features li::marker { color: var(--yellow); }
-.birthday-package[data-package-id="vip"] .birthday-package-features li:last-child { color: var(--yellow); font-weight: 700; }
+.birthday-package .birthday-package-features li:last-child { color: var(--yellow); font-weight: 700; }
 
 .birthday-package-included {
   color: var(--yellow);

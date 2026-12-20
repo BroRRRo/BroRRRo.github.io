@@ -125,7 +125,7 @@ const translations = {
     },
     birthday: {
       title: "Cumpleaños gaming en Barcelona",
-      text: "Celebra su cumpleaños en COLIZEUM Tetuan BCN con 5–25 jugadores y 3 horas de juego: Standard 20 €, Premium 30 € con comida y bebida, o VIP 40 € con comida, bebida, decoración y una tarjeta regalo con 1 hora gratis para cada participante. Reserva por WhatsApp con al menos una semana de antelación.",
+      text: "Celebra su cumpleaños en COLIZEUM Tetuan BCN con 5–25 jugadores. Todos los paquetes incluyen 3 horas de juego y una tarjeta regalo con 1 hora de juego gratis para cada participante. Standard cuesta 20 € por persona, Premium 25 € con comida y bebida, y VIP 30 € con comida, bebida y decoración. Reserva por WhatsApp con al menos una semana de antelación.",
       cta: "Ver paquetes de cumpleaños",
     },
     corporate: {
@@ -251,7 +251,7 @@ const translations = {
     },
     birthday: {
       title: "Aniversaris gaming a Barcelona",
-      text: "Celebra el seu aniversari a COLIZEUM Tetuan BCN amb 5–25 jugadors i 3 hores de joc: Standard 20 €, Premium 30 € amb menjar i beguda, o VIP 40 € amb menjar, beguda, decoració i una targeta regal amb 1 hora gratis per a cada participant. Reserva per WhatsApp amb almenys una setmana d’antelació.",
+      text: "Celebreu l’aniversari a COLIZEUM Tetuan BCN amb 5–25 jugadors. Tots els paquets inclouen 3 hores de joc i una targeta regal amb 1 hora de joc gratis per a cada participant. Standard costa 20 € per persona, Premium 25 € amb menjar i beguda, i VIP 30 € amb menjar, beguda i decoració. Reserveu per WhatsApp amb almenys una setmana d’antelació.",
       cta: "Veure paquets d’aniversari",
     },
     corporate: {
@@ -377,7 +377,7 @@ const translations = {
     },
     birthday: {
       title: "Детский день рождения в Барселоне",
-      text: "День рождения в COLIZEUM Tetuan BCN для 5–25 игроков: 3 часа игры во всех пакетах. Standard — 20 €, Premium — 30 € с едой и напитком, VIP — 40 € с едой, напитком, оформлением и подарочной картой с 1 бесплатным часом каждому участнику. Бронируйте через WhatsApp минимум за неделю.",
+      text: "День рождения в COLIZEUM Tetuan BCN для 5–25 игроков. В каждом пакете — 3 часа игры и подарочная карта на 1 бесплатный час игры для каждого участника. Standard — 20 € с человека, Premium с едой и напитком — 25 €, VIP с едой, напитком и оформлением — 30 €. Бронируйте через WhatsApp минимум за неделю.",
       cta: "Посмотреть пакеты для дня рождения",
     },
     corporate: {
@@ -503,7 +503,7 @@ const translations = {
     },
     birthday: {
       title: "巴塞罗那儿童电竞生日派对",
-      text: "在COLIZEUM Tetuan BCN庆祝生日，适合5至25人，所有套餐均为3小时。Standard每人20欧元，Premium 30欧元含餐点和饮品，VIP 40欧元另含派对布置及每位参与者1张含1小时免费游戏的礼品卡。请至少提前一周通过WhatsApp预约。",
+      text: "在COLIZEUM Tetuan BCN庆祝生日，适合5至25人。所有套餐均含3小时游戏，每位参与者另获赠1张可免费游戏1小时的礼品卡。Standard每人20欧元，Premium每人25欧元，含餐点和饮品。VIP每人30欧元，另含派对布置。请至少提前一周通过WhatsApp预约。",
       cta: "查看生日套餐",
     },
     corporate: {
@@ -587,7 +587,7 @@ const translations = {
     },
     birthday: {
       title: "Gaming birthdays in Barcelona",
-      text: "Celebrate with 5–25 players and three hours of PC gaming. Standard costs €20, Premium €30 with food and a drink, and VIP €40 with food, a drink, decorations and a one-hour gaming voucher for each player. Contact us on WhatsApp at least a week in advance.",
+      text: "Celebrate with 5–25 players at COLIZEUM Tetuan BCN. All packages include three hours of PC gaming and a gift card for one free hour of gaming for each player. Standard costs €20 per person, Premium costs €25 with food and a drink, and VIP costs €30 with food, a drink and decorations. Book on WhatsApp at least a week in advance.",
       cta: "See birthday packages",
     },
     corporate: {
