@@ -7,6 +7,8 @@
   const output = document.querySelector('[data-birthday-total]');
   const error = document.querySelector('[data-birthday-error]');
   const request = document.querySelector('[data-birthday-request]');
+  const sourceLine = placement => window.colizeumLeadSource?.birthdayMessage(config.language, placement) || 'Origen: BDAY | ORIGEN_DESCONOCIDO';
+  const whatsappUrl = message => `https://wa.me/34620965818?text=${encodeURIComponent(message)}`;
   const format = new Intl.NumberFormat(config.lang, {style: 'currency', currency: 'EUR', maximumFractionDigits: 0});
   const earliest = new Date();
   earliest.setDate(earliest.getDate() + 7);
@@ -25,7 +27,7 @@
       const [year, month, day] = date.value.split('-').map(Number);
       lines.push(`${config.labels[3]}: ${new Intl.DateTimeFormat(config.lang, {dateStyle: 'long'}).format(new Date(year, month - 1, day))}`);
     }
-    request.href = valid ? `https://wa.me/34620965818?text=${encodeURIComponent([...lines, '', config.end].join('\n'))}` : '#reserva';
+    request.href = valid ? whatsappUrl([...lines, '', config.end, '', sourceLine('form')].join('\n')) : '#reserva';
     request.setAttribute('aria-describedby', valid ? 'birthday-date-hint' : 'birthday-date-hint birthday-form-error');
     return valid;
   };
@@ -41,6 +43,15 @@
       form.reportValidity();
     }
   }, {capture: true});
+  document.querySelectorAll('a[data-ads-placement]:not([data-birthday-request])').forEach(link => {
+    const original = new URL(link.href).searchParams.get('text')?.replace(/\n\nOrigen: BDAY \| ORIGEN_DESCONOCIDO$/, '');
+    if (!original) return;
+    const updateLink = () => {
+      link.href = whatsappUrl(`${original}\n\n${sourceLine(link.dataset.adsPlacement)}`);
+    };
+    updateLink();
+    link.addEventListener('click', updateLink, {capture: true});
+  });
   document.querySelectorAll('[data-package-pick]').forEach(link => {
     link.addEventListener('click', () => {
       packageSelect.value = link.dataset.packagePick;
