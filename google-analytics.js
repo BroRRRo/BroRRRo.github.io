@@ -7,13 +7,7 @@
     'utm_id', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
     'utm_source_platform', 'gclid', 'dclid', 'gbraid', 'wbraid',
   ];
-  const publicQueryKeys = new Set([
-    ...attributionKeys, 'lang', '_gl', 'gad_source', 'gad_campaignid',
-    'fbclid', 'msclkid', 'ttclid', 'gtm_debug',
-  ]);
-  const hasPublicQuery = url => [...url.searchParams.keys()].every(key => publicQueryKeys.has(key));
-  const pageCanBeMeasured = hasPublicQuery(new URL(location.href)) &&
-    (!document.referrer || hasPublicQuery(new URL(document.referrer)));
+  const isBirthday = document.body?.dataset.page === 'birthday';
   const languages = new Set(['es', 'ca', 'ru', 'zh', 'en']);
   let configuredPersonalization;
   let personalizationGranted = false;
@@ -24,12 +18,14 @@
     const pageLocation = new URL(current.pathname, current.origin);
     for (const key of attributionKeys) {
       const value = current.searchParams.get(key);
-      if (value) pageLocation.searchParams.set(key, value);
+      if (value && !/[@\r\n]/.test(value)) pageLocation.searchParams.set(key, value);
     }
     const language = document.documentElement.lang.split('-')[0];
     const pageType = document.body?.dataset.page ||
       ({'/contacto/': 'contact', '/sobre-colizeum/': 'about'}[current.pathname] || 'home');
-    return {page_location: pageLocation.href, page_type: pageType, site_language: languages.has(language) ? language : 'es'};
+    // Keep only attribution parameters. Never include a raw referrer query or URL fragment.
+    return {page_location: pageLocation.href, page_referrer: safeReferrer(),
+      page_type: pageType, site_language: languages.has(language) ? language : 'es'};
   }
 
   function safeReferrer() {
@@ -45,7 +41,7 @@
       configuredPersonalization = personalizationGranted;
       window.gtag('config', measurementId, {
         page_location: context.page_location,
-        page_referrer: safeReferrer(),
+        page_referrer: context.page_referrer,
         send_page_view: false,
         allow_google_signals: personalizationGranted,
         allow_ad_personalization_signals: personalizationGranted,
@@ -53,9 +49,9 @@
     }
     if (!pageViewSent) {
       pageViewSent = true;
-      window.gtag('event', 'page_view', {...context, page_referrer: safeReferrer(), send_to: measurementId});
+      window.gtag('event', 'page_view', {...context, send_to: measurementId});
     }
-    if (name) window.gtag('event', name, {...context, ...parameters, send_to: measurementId});
+    if (name) window.gtag('event', name, {...parameters, ...context, send_to: measurementId});
     return true;
   }
 
@@ -92,7 +88,7 @@
   window.colizeumAnalytics = {track, contactPlacement};
   const consent = window.colizeumGoogleAds;
   consent.onAnalyticsConsent = (granted, personalized) => {
-    window[disableKey] = !granted || !pageCanBeMeasured;
+    window[disableKey] = !granted;
     personalizationGranted = personalized === true;
     if (window[disableKey]) observer.disconnect();
     else if (document.readyState !== 'loading') startMeasurement();
@@ -103,10 +99,16 @@
   const bookingForms = '[data-birthday-form], [data-corporate-form]';
   const bookingLinks = '[data-birthday-request], [data-corporate-send]';
   const startedForms = new WeakSet();
-  document.addEventListener('input', event => {
+  function onBookingEdit(event) {
     const form = event.target.closest?.(bookingForms);
-    if (form && !startedForms.has(form) && track('booking_form_start')) startedForms.add(form);
-  });
+    if (!form || startedForms.has(form) || event.target.id === 'terms-consent') return;
+    if (isBirthday && !['players', 'package', 'date'].some(key => form.elements[key] === event.target)) return;
+    if (!track('booking_form_start')) return;
+    startedForms.add(form);
+    if (isBirthday) track('birthday_form_start', {placement: 'form'});
+  }
+  document.addEventListener('input', onBookingEdit);
+  document.addEventListener('change', onBookingEdit);
 
   document.addEventListener('toggle', event => {
     const item = event.target;
@@ -159,10 +161,16 @@
       track('whatsapp_click', {placement});
       track('contact_intent', {placement, contact_method: 'whatsapp'});
       if (placement === 'form') track('booking_whatsapp_click', {placement});
+      // These GA4 events overlap. Only google-ads.js sends a conversion to Ads.
+      if (isBirthday) {
+        track('birthday_whatsapp_click', {placement});
+        if (placement === 'form') track('birthday_form_whatsapp', {placement});
+      }
     } else if (url.protocol === 'tel:') {
       const placement = contactPlacement(link);
       track('phone_click', {placement});
       track('contact_intent', {placement, contact_method: 'phone'});
+      if (isBirthday) track('birthday_phone_click', {placement});
     } else if (url.protocol === 'mailto:') {
       track('email_click');
     } else if (url.protocol === 'https:' &&

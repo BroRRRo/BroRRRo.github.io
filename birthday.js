@@ -41,6 +41,9 @@
       event.preventDefault();
       event.stopImmediatePropagation();
       form.reportValidity();
+      // One error per blocked request, without the entered values.
+      const errorType = players.validity.valid ? 'date' : date.validity.valid ? 'players' : 'players_and_date';
+      window.colizeumAnalytics?.track('birthday_form_error', {placement: 'form', error_type: errorType});
     }
   }, {capture: true});
   document.querySelectorAll('a[data-ads-placement]:not([data-birthday-request])').forEach(link => {
