@@ -59,6 +59,9 @@
   };
   const saved = readConsent();
   if (saved) updateConsent(saved);
+  // Disable automatic views before the shared tag starts. google-analytics.js
+  // sends one sanitized GA4 page_view after analytics consent.
+  window.gtag('set', 'send_page_view', false);
   window.gtag('js', new Date());
   window.gtag('config', 'AW-17714465396');
 })();
